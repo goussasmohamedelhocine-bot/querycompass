@@ -1,0 +1,19 @@
+# Core
+sqlglot>=25
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+pandas>=2.0
+numpy
+sentence-transformers>=3.0
+# LLM layer (LangChain picks the provider from LLM_MODEL, e.g. "google_genai:<model>")
+langchain>=1.0
+# Install ONE provider package matching LLM_MODEL:
+langchain-google-genai
+# langchain-openai
+# langchain-anthropic
+# langchain-ollama
+# Web app
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-dotenv
+langchain-groq

@@ -1,0 +1,8 @@
+{
+  "VARIANT": "V4",
+  "K": 3,
+  "EXCLUDE_SCHEMAS": "",
+  "execution_accuracy": 0.917,
+  "questions": 12,
+  "llm": "groq:openai/gpt-oss-120b"
+}
