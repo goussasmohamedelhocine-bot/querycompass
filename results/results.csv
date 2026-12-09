@@ -1,53 +1,101 @@
 qid,difficulty,variant,correct,executed,attempts,prompt_tokens,seconds,recall,n_tables,blocked_unsafe,sql,error
-1,easy,V0,False,True,1,2291,0.56,True,68,0,"SELECT COUNT(*) AS active_customers
+1,easy,V0,False,True,1,2291,21.58,True,68,0,"SELECT COUNT(*) AS active_customers
 FROM sales.tbl_cust
 WHERE cust_stat_cd = 'A'",
-1,easy,V1,True,True,1,674,1.7,True,3,0,"SELECT COUNT(*) AS active_customer_count
+1,easy,V1,True,True,1,674,25.39,True,3,0,"SELECT COUNT(*) AS active_customers
 FROM sales.tbl_cust
 WHERE cust_stat_cd = 'ACT'",
-1,easy,V3,True,True,1,674,1.04,True,3,0,"SELECT COUNT(*) AS active_customer_count
+1,easy,V3,True,True,1,674,1.58,True,3,0,"SELECT COUNT(*) AS active_customers
 FROM sales.tbl_cust
 WHERE cust_stat_cd = 'ACT'",
-1,easy,V4,True,True,1,798,1.52,True,3,0,"SELECT COUNT(*) AS active_customer_count
+1,easy,V4,True,True,1,798,22.88,True,3,0,"SELECT COUNT(*) AS active_customers
 FROM sales.tbl_cust
 WHERE cust_stat_cd = 'ACT'",
-4,easy,V0,False,True,1,2291,0.57,True,68,0,"SELECT COUNT(*) AS cancelled_orders
+2,easy,V0,True,True,1,2295,21.56,True,68,0,"SELECT AVG(sal_amt) AS avg_sal
+FROM hr.tbl_emp",
+2,easy,V1,True,True,1,583,23.16,True,3,0,"SELECT AVG(sal_amt) AS avg_salary
+FROM hr.tbl_emp",
+2,easy,V3,True,True,1,583,1.6,True,3,0,"SELECT AVG(sal_amt) AS avg_salary
+FROM hr.tbl_emp",
+2,easy,V4,True,True,1,980,24.01,True,5,0,"SELECT AVG(sal_amt) AS avg_sal
+FROM hr.tbl_emp",
+3,easy,V0,True,True,1,2304,21.81,True,68,0,"SELECT prod_nm
+FROM sales.tbl_prod
+WHERE cat_cd = 'ELEC'
+  AND list_prc > 500",
+3,easy,V1,True,True,1,605,26.74,True,3,0,"SELECT prod_nm
+FROM sales.tbl_prod
+WHERE cat_cd = 'ELEC' 
+  AND list_prc > 500",
+3,easy,V3,True,True,1,605,1.62,True,3,0,"SELECT prod_nm
+FROM sales.tbl_prod
+WHERE cat_cd = 'ELEC' 
+  AND list_prc > 500",
+3,easy,V4,True,True,1,1219,26.26,True,6,0,"SELECT prod_nm
+FROM sales.tbl_prod
+WHERE cat_cd = 'ELEC' 
+  AND list_prc > 500",
+4,easy,V0,False,True,1,2291,0.84,True,68,0,"SELECT COUNT(*) AS cancelled_orders
 FROM sales.tbl_ord_hdr
 WHERE LOWER(ord_stat_cd) LIKE '%cancel%'",
-4,easy,V1,True,True,1,608,21.54,True,3,0,"SELECT COUNT(*) AS cancelled_orders
+4,easy,V1,True,True,1,608,24.32,True,3,0,"SELECT COUNT(*) AS cancelled_orders
 FROM sales.tbl_ord_hdr
 WHERE ord_stat_cd = 'CANC'",
-4,easy,V3,True,True,1,608,1.05,True,3,0,"SELECT COUNT(*) AS cancelled_orders
+4,easy,V3,True,True,1,608,1.58,True,3,0,"SELECT COUNT(*) AS cancelled_orders
 FROM sales.tbl_ord_hdr
 WHERE ord_stat_cd = 'CANC'",
-4,easy,V4,True,True,1,1257,22.18,True,6,0,"SELECT COUNT(*) AS cancelled_orders
+4,easy,V4,True,True,1,1257,23.27,True,6,0,"SELECT COUNT(*) AS cancelled_orders
 FROM sales.tbl_ord_hdr
 WHERE ord_stat_cd = 'CANC'",
-6,easy,V0,True,True,1,2303,21.34,True,68,0,"SELECT SUM(budg_amt) AS total_budg_amt
+5,easy,V0,True,True,1,2295,21.3,True,68,0,"SELECT COUNT(*) AS supplier_cnt
+FROM inv.tbl_sup
+WHERE rtg_val >= 4",
+5,easy,V1,True,True,1,573,23.1,True,3,0,"SELECT COUNT(*) AS supplier_count
+FROM inv.tbl_sup
+WHERE rtg_val >= 4",
+5,easy,V3,True,True,1,573,1.59,True,3,0,"SELECT COUNT(*) AS supplier_count
+FROM inv.tbl_sup
+WHERE rtg_val >= 4",
+5,easy,V4,True,True,1,889,22.81,True,4,0,"SELECT COUNT(*) AS supplier_count
+FROM inv.tbl_sup
+WHERE rtg_val >= 4",
+6,easy,V0,True,True,1,2303,21.59,True,68,0,"SELECT SUM(budg_amt) AS total_budg_amt
 FROM fin.tbl_budg
 WHERE fy_yr = 2024",
-6,easy,V1,True,True,1,605,21.78,True,3,0,"SELECT SUM(budg_amt) AS total_budget
+6,easy,V1,True,True,1,605,22.39,True,3,0,"SELECT SUM(budg_amt) AS total_budget
 FROM fin.tbl_budg
 WHERE fy_yr = 2024",
-6,easy,V3,True,True,1,605,1.06,True,3,0,"SELECT SUM(budg_amt) AS total_budget
+6,easy,V3,True,True,1,605,1.59,True,3,0,"SELECT SUM(budg_amt) AS total_budget
 FROM fin.tbl_budg
 WHERE fy_yr = 2024",
-6,easy,V4,True,True,1,905,22.18,True,4,0,"SELECT SUM(budg_amt) AS total_budget
+6,easy,V4,True,True,1,905,23.75,True,4,0,"SELECT SUM(budg_amt) AS total_budget
 FROM fin.tbl_budg
 WHERE fy_yr = 2024",
-7,easy,V0,True,True,1,2294,21.31,True,68,0,"SELECT COUNT(*) AS open_po_count
+7,easy,V0,True,True,1,2294,21.59,True,68,0,"SELECT COUNT(*) AS open_po_count
 FROM inv.tbl_po_hdr
 WHERE po_stat_cd = 'OPEN'",
-7,easy,V1,True,True,1,615,21.47,True,3,0,"SELECT COUNT(*) AS open_po_count
+7,easy,V1,True,True,1,615,23.06,True,3,0,"SELECT COUNT(*) AS open_po_count
 FROM inv.tbl_po_hdr
 WHERE po_stat_cd = 'OPEN'",
-7,easy,V3,True,True,1,615,1.05,True,3,0,"SELECT COUNT(*) AS open_po_count
+7,easy,V3,True,True,1,615,1.62,True,3,0,"SELECT COUNT(*) AS open_po_count
 FROM inv.tbl_po_hdr
 WHERE po_stat_cd = 'OPEN'",
-7,easy,V4,True,True,1,1301,24.42,True,6,0,"SELECT COUNT(*) AS open_po_count
+7,easy,V4,True,True,1,1301,22.81,True,6,0,"SELECT COUNT(*) AS open_po_count
 FROM inv.tbl_po_hdr
 WHERE po_stat_cd = 'OPEN'",
-9,medium,V0,True,True,1,2306,21.56,True,68,0,"SELECT c.cust_nm,
+8,easy,V0,True,True,1,2295,21.98,True,68,0,"SELECT COUNT(*) AS employee_count
+FROM hr.tbl_emp
+WHERE hire_dt > DATE '2021-12-31'",
+8,easy,V1,True,True,1,622,24.32,True,3,0,"SELECT COUNT(*) AS employee_count
+FROM hr.tbl_emp
+WHERE hire_dt > DATE '2021-12-31'",
+8,easy,V3,True,True,1,622,1.59,True,3,0,"SELECT COUNT(*) AS employee_count
+FROM hr.tbl_emp
+WHERE hire_dt > DATE '2021-12-31'",
+8,easy,V4,True,True,1,1045,23.02,True,5,0,"SELECT COUNT(*) AS employee_count
+FROM hr.tbl_emp
+WHERE hire_dt > DATE '2021-12-31'",
+9,medium,V0,True,True,1,2306,21.86,True,68,0,"SELECT c.cust_nm,
        SUM(p.pay_amt) AS total_paid
 FROM sales.tbl_ord_hdr AS o
 JOIN sales.tbl_pay AS p
@@ -57,151 +105,489 @@ JOIN sales.tbl_cust AS c
 GROUP BY c.cust_nm
 ORDER BY total_paid DESC
 LIMIT 5",
-9,medium,V1,False,True,1,650,22.62,False,3,0,"SELECT o.cust_id AS customer_name,
-       SUM(o.ord_tot_amt) AS total_paid_amount
-FROM sales.tbl_ord_hdr AS o
-WHERE o.ord_stat_cd = 'PAID'
-GROUP BY o.cust_id
-ORDER BY total_paid_amount DESC
+9,medium,V1,False,True,1,650,23.15,False,3,0,"SELECT
+    oh.cust_id AS customer_name,
+    SUM(oh.ord_tot_amt) AS total
+FROM sales.tbl_ord_hdr AS oh
+WHERE oh.ord_stat_cd = 'PAID'
+GROUP BY oh.cust_id
+ORDER BY total DESC
 LIMIT 5",
-9,medium,V3,False,True,1,650,1.06,False,3,0,"SELECT o.cust_id AS customer_name,
-       SUM(o.ord_tot_amt) AS total_paid_amount
-FROM sales.tbl_ord_hdr AS o
-WHERE o.ord_stat_cd = 'PAID'
-GROUP BY o.cust_id
-ORDER BY total_paid_amount DESC
+9,medium,V3,False,True,1,650,1.6,False,3,0,"SELECT
+    oh.cust_id AS customer_name,
+    SUM(oh.ord_tot_amt) AS total
+FROM sales.tbl_ord_hdr AS oh
+WHERE oh.ord_stat_cd = 'PAID'
+GROUP BY oh.cust_id
+ORDER BY total DESC
 LIMIT 5",
-9,medium,V4,True,True,1,1047,22.52,True,4,0,"SELECT c.cust_nm,
+9,medium,V4,True,True,1,1047,23.47,True,4,0,"SELECT c.cust_nm,
        SUM(h.ord_tot_amt) AS total_paid_amt
 FROM   sales.tbl_cust c
 JOIN   sales.tbl_ord_hdr h
        ON h.cust_id = c.cust_id
 WHERE  h.ord_stat_cd = 'PAID'
-GROUP  BY c.cust_id, c.cust_nm
-ORDER  BY total_paid_amt DESC
+GROUP BY c.cust_id, c.cust_nm
+ORDER BY total_paid_amt DESC
 LIMIT 5",
-10,medium,V0,True,True,1,2305,22.12,True,68,0,"SELECT d.dept_nm,
+10,medium,V0,True,True,1,2305,22.06,True,68,0,"SELECT d.dept_nm,
        AVG(e.sal_amt) AS avg_salary
 FROM hr.tbl_emp AS e
 JOIN hr.tbl_dept AS d
   ON e.dept_id = d.dept_id
 GROUP BY d.dept_nm
 ORDER BY d.dept_nm",
-10,medium,V1,False,True,1,575,22.54,False,3,0,"SELECT
-    e.dept_id AS dept_name,
-    AVG(e.sal_amt) AS average_salary
-FROM
-    hr.tbl_emp AS e
-GROUP BY
-    e.dept_id
-ORDER BY
-    e.dept_id",
-10,medium,V3,False,True,1,575,1.04,False,3,0,"SELECT
-    e.dept_id AS dept_name,
-    AVG(e.sal_amt) AS average_salary
-FROM
-    hr.tbl_emp AS e
-GROUP BY
-    e.dept_id
-ORDER BY
-    e.dept_id",
-10,medium,V4,True,True,1,895,23.87,True,4,0,"SELECT d.dept_nm,
-       AVG(e.sal_amt) AS avg_sal
+10,medium,V1,False,True,1,575,22.91,False,3,0,"SELECT e.dept_id AS dept_name,
+       AVG(e.sal_amt) AS average_salary
+FROM hr.tbl_emp e
+GROUP BY e.dept_id
+ORDER BY e.dept_id",
+10,medium,V3,False,True,1,575,1.59,False,3,0,"SELECT e.dept_id AS dept_name,
+       AVG(e.sal_amt) AS average_salary
+FROM hr.tbl_emp e
+GROUP BY e.dept_id
+ORDER BY e.dept_id",
+10,medium,V4,True,True,1,895,23.14,True,4,0,"SELECT d.dept_nm,
+       AVG(e.sal_amt) AS avg_salary
 FROM hr.tbl_emp e
 JOIN hr.tbl_dept d ON e.dept_id = d.dept_id
 GROUP BY d.dept_id, d.dept_nm",
-16,medium,V0,True,True,1,2305,21.62,True,68,0,"SELECT d.dept_nm,
+11,medium,V0,True,True,1,2307,21.55,True,68,0,"SELECT d.loc_cd,
+       COUNT(e.emp_id) AS emp_cnt
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_dept AS d
+  ON e.dept_id = d.dept_id
+GROUP BY d.loc_cd
+ORDER BY d.loc_cd",
+11,medium,V1,True,True,1,594,22.48,True,3,0,"SELECT d.loc_cd,
+       COUNT(e.emp_id) AS employee_count
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_dept AS d
+  ON e.dept_id = d.dept_id
+GROUP BY d.loc_cd",
+11,medium,V3,True,True,1,594,1.6,True,3,0,"SELECT d.loc_cd,
+       COUNT(e.emp_id) AS employee_count
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_dept AS d
+  ON e.dept_id = d.dept_id
+GROUP BY d.loc_cd",
+11,medium,V4,True,True,1,806,24.49,True,3,0,"SELECT d.loc_cd,
+       COUNT(e.emp_id) AS employee_count
+FROM hr.tbl_dept d
+LEFT JOIN hr.tbl_emp e
+  ON e.dept_id = d.dept_id
+GROUP BY d.loc_cd
+ORDER BY d.loc_cd",
+12,medium,V0,True,True,1,2318,22.12,True,68,0,"SELECT
+    p.cat_cd AS category,
+    SUM(l.qty * l.unit_prc) AS revenue
+FROM
+    sales.tbl_ord_line AS l
+JOIN
+    sales.tbl_prod AS p
+    ON l.prod_id = p.prod_id
+GROUP BY
+    p.cat_cd
+ORDER BY
+    revenue DESC",
+12,medium,V1,True,True,1,614,22.54,True,3,0,"SELECT
+    p.cat_cd AS category,
+    SUM(l.qty * l.unit_prc) AS revenue
+FROM
+    sales.tbl_ord_line AS l
+JOIN
+    sales.tbl_prod AS p
+    ON l.prod_id = p.prod_id
+GROUP BY
+    p.cat_cd
+ORDER BY
+    revenue DESC",
+12,medium,V3,True,True,1,614,2.53,True,3,0,"SELECT
+    p.cat_cd AS category,
+    SUM(l.qty * l.unit_prc) AS revenue
+FROM
+    sales.tbl_ord_line AS l
+JOIN
+    sales.tbl_prod AS p
+    ON l.prod_id = p.prod_id
+GROUP BY
+    p.cat_cd
+ORDER BY
+    revenue DESC",
+12,medium,V4,True,True,1,1265,23.41,True,6,0,"SELECT p.cat_cd AS category,
+       SUM(l.qty * l.unit_prc) AS revenue
+FROM sales.tbl_ord_line AS l
+JOIN sales.tbl_prod AS p
+  ON p.prod_id = l.prod_id
+GROUP BY p.cat_cd
+ORDER BY revenue DESC",
+13,medium,V0,True,True,1,2309,21.55,True,68,0,"SELECT
+    sales.tbl_ord_hdr.chan_cd,
+    COUNT(*) AS order_count
+FROM
+    sales.tbl_ord_hdr
+GROUP BY
+    sales.tbl_ord_hdr.chan_cd
+ORDER BY
+    sales.tbl_ord_hdr.chan_cd",
+13,medium,V1,True,True,1,626,22.34,True,3,0,"SELECT
+    chan_cd,
+    COUNT(*) AS num_orders
+FROM
+    sales.tbl_ord_hdr
+GROUP BY
+    chan_cd
+ORDER BY
+    chan_cd",
+13,medium,V3,True,True,1,626,1.6,True,3,0,"SELECT
+    chan_cd,
+    COUNT(*) AS num_orders
+FROM
+    sales.tbl_ord_hdr
+GROUP BY
+    chan_cd
+ORDER BY
+    chan_cd",
+13,medium,V4,True,True,1,1312,23.0,True,6,0,"SELECT
+    h.chan_cd,
+    COUNT(*) AS order_count
+FROM
+    sales.tbl_ord_hdr h
+GROUP BY
+    h.chan_cd",
+14,medium,V0,True,True,1,2306,21.73,True,68,0,"SELECT s.sup_nm,
+       COUNT(p.prod_id) AS product_count
+FROM inv.tbl_sup AS s
+LEFT JOIN sales.tbl_prod AS p
+       ON p.sup_id = s.sup_id
+GROUP BY s.sup_nm
+ORDER BY s.sup_nm",
+14,medium,V1,True,True,1,584,22.31,True,3,0,"SELECT
+    s.sup_nm,
+    COUNT(p.prod_id) AS product_count
+FROM inv.tbl_sup AS s
+LEFT JOIN sales.tbl_prod AS p
+    ON p.sup_id = s.sup_id
+GROUP BY s.sup_nm
+ORDER BY s.sup_nm",
+14,medium,V3,True,True,1,584,1.6,True,3,0,"SELECT
+    s.sup_nm,
+    COUNT(p.prod_id) AS product_count
+FROM inv.tbl_sup AS s
+LEFT JOIN sales.tbl_prod AS p
+    ON p.sup_id = s.sup_id
+GROUP BY s.sup_nm
+ORDER BY s.sup_nm",
+14,medium,V4,True,True,1,944,23.5,True,4,0,"SELECT s.sup_nm,
+       COUNT(p.prod_id) AS product_count
+FROM inv.tbl_sup AS s
+LEFT JOIN sales.tbl_prod AS p
+       ON p.sup_id = s.sup_id
+GROUP BY s.sup_id, s.sup_nm",
+15,medium,V0,True,True,1,2307,22.02,True,68,0,"SELECT
+    w.wh_nm AS warehouse_name,
+    SUM(s.qty_oh) AS total_quantity
+FROM inv.tbl_stk AS s
+JOIN inv.tbl_wh AS w
+    ON w.wh_id = s.wh_id
+GROUP BY w.wh_nm
+ORDER BY w.wh_nm",
+15,medium,V1,True,True,1,574,22.34,True,3,0,"SELECT
+    w.wh_nm AS warehouse_name,
+    SUM(s.qty_oh) AS total_quantity
+FROM inv.tbl_stk AS s
+JOIN inv.tbl_wh AS w
+    ON s.wh_id = w.wh_id
+GROUP BY w.wh_nm
+ORDER BY w.wh_nm",
+15,medium,V3,True,True,1,574,1.61,True,3,0,"SELECT
+    w.wh_nm AS warehouse_name,
+    SUM(s.qty_oh) AS total_quantity
+FROM inv.tbl_stk AS s
+JOIN inv.tbl_wh AS w
+    ON s.wh_id = w.wh_id
+GROUP BY w.wh_nm
+ORDER BY w.wh_nm",
+15,medium,V4,True,True,1,1092,23.12,True,5,0,"SELECT w.wh_nm,
+       SUM(s.qty_oh) AS total_quantity
+FROM   inv.tbl_stk s
+JOIN   inv.tbl_wh w
+       ON w.wh_id = s.wh_id
+GROUP BY w.wh_id, w.wh_nm",
+16,medium,V0,True,True,1,2305,22.72,True,68,0,"SELECT d.dept_nm,
        b.budg_amt
 FROM hr.tbl_dept AS d
 JOIN fin.tbl_budg AS b
   ON d.dept_id = b.dept_id
 WHERE b.fy_yr = 2024
   AND b.budg_amt > 1000000",
-16,medium,V1,True,True,1,552,22.42,True,3,0,"SELECT d.dept_nm,
-       b.budg_amt
-FROM hr.tbl_dept AS d
-JOIN fin.tbl_budg AS b
-  ON d.dept_id = b.dept_id
-WHERE b.fy_yr = 2024
-  AND b.budg_amt > 1000000",
-16,medium,V3,True,True,1,552,1.04,True,3,0,"SELECT d.dept_nm,
-       b.budg_amt
-FROM hr.tbl_dept AS d
-JOIN fin.tbl_budg AS b
-  ON d.dept_id = b.dept_id
-WHERE b.fy_yr = 2024
-  AND b.budg_amt > 1000000",
-16,medium,V4,True,True,1,714,22.51,True,3,0,"SELECT d.dept_nm, b.budg_amt
+16,medium,V1,True,True,1,552,22.63,True,3,0,"SELECT
+    hr.tbl_dept.dept_nm,
+    fin.tbl_budg.budg_amt
+FROM
+    fin.tbl_budg
+JOIN
+    hr.tbl_dept
+    ON fin.tbl_budg.dept_id = hr.tbl_dept.dept_id
+WHERE
+    fin.tbl_budg.fy_yr = 2024
+    AND fin.tbl_budg.budg_amt > 1000000",
+16,medium,V3,True,True,1,552,1.59,True,3,0,"SELECT
+    hr.tbl_dept.dept_nm,
+    fin.tbl_budg.budg_amt
+FROM
+    fin.tbl_budg
+JOIN
+    hr.tbl_dept
+    ON fin.tbl_budg.dept_id = hr.tbl_dept.dept_id
+WHERE
+    fin.tbl_budg.fy_yr = 2024
+    AND fin.tbl_budg.budg_amt > 1000000",
+16,medium,V4,True,True,1,714,23.3,True,3,0,"SELECT d.dept_nm, b.budg_amt
 FROM fin.tbl_budg b
 JOIN hr.tbl_dept d ON d.dept_id = b.dept_id
 WHERE b.fy_yr = 2024
   AND b.budg_amt > 1000000",
-22,medium,V0,True,True,1,2308,21.62,True,68,0,"SELECT e.emp_nm,
-       COUNT(DISTINCT ep.proj_id) AS project_count
+17,medium,V0,True,True,1,2307,21.53,True,68,0,"SELECT
+    p.pay_mth_cd AS method_code,
+    SUM(p.pay_amt) AS total_payment_amount
+FROM sales.tbl_pay AS p
+GROUP BY p.pay_mth_cd
+ORDER BY p.pay_mth_cd",
+17,medium,V1,True,True,1,582,23.44,True,3,0,"SELECT
+    pay_mth_cd,
+    SUM(pay_amt) AS total_payment
+FROM sales.tbl_pay
+GROUP BY pay_mth_cd
+ORDER BY pay_mth_cd",
+17,medium,V3,True,True,1,582,1.59,True,3,0,"SELECT
+    pay_mth_cd,
+    SUM(pay_amt) AS total_payment
+FROM sales.tbl_pay
+GROUP BY pay_mth_cd
+ORDER BY pay_mth_cd",
+17,medium,V4,True,True,1,1267,22.92,True,6,0,"SELECT pay_mth_cd,
+       SUM(pay_amt) AS total_pay_amt
+FROM sales.tbl_pay
+GROUP BY pay_mth_cd",
+18,medium,V0,False,True,1,2309,21.91,True,68,0,"SELECT COUNT(*) AS defect_return_count
+FROM sales.tbl_ret
+WHERE ret_rsn_cd = 'DEFECT'",
+18,medium,V1,True,True,1,653,22.38,True,3,0,"SELECT COUNT(*) AS defect_return_count
+FROM sales.tbl_ret
+WHERE ret_rsn_cd = 'DEF'",
+18,medium,V3,True,True,1,653,1.59,True,3,0,"SELECT COUNT(*) AS defect_return_count
+FROM sales.tbl_ret
+WHERE ret_rsn_cd = 'DEF'",
+18,medium,V4,True,True,1,1326,22.98,True,6,0,"SELECT COUNT(*) AS defect_return_count
+FROM sales.tbl_ret
+WHERE ret_rsn_cd = 'DEF'",
+19,medium,V0,True,True,1,2303,21.79,True,68,0,"SELECT DISTINCT e.emp_nm
 FROM hr.tbl_emp AS e
-JOIN hr.tbl_emp_proj AS ep
-  ON e.emp_id = ep.emp_id
-GROUP BY e.emp_nm
-HAVING COUNT(DISTINCT ep.proj_id) > 2",
-22,medium,V1,True,True,1,628,21.97,True,3,0,"SELECT e.emp_nm,
-       COUNT(DISTINCT ep.proj_id) AS project_count
-FROM hr.tbl_emp AS e
-JOIN hr.tbl_emp_proj AS ep
-  ON e.emp_id = ep.emp_id
-GROUP BY e.emp_nm
-HAVING COUNT(DISTINCT ep.proj_id) > 2",
-22,medium,V3,True,True,1,628,1.04,True,3,0,"SELECT e.emp_nm,
-       COUNT(DISTINCT ep.proj_id) AS project_count
-FROM hr.tbl_emp AS e
-JOIN hr.tbl_emp_proj AS ep
-  ON e.emp_id = ep.emp_id
-GROUP BY e.emp_nm
-HAVING COUNT(DISTINCT ep.proj_id) > 2",
-22,medium,V4,True,True,1,945,22.32,True,4,0,"SELECT e.emp_nm,
-       ep.project_cnt
-FROM   hr.tbl_emp e
-JOIN (
-    SELECT emp_id,
-           COUNT(DISTINCT proj_id) AS project_cnt
-    FROM   hr.tbl_emp_proj
-    GROUP BY emp_id
-    HAVING COUNT(DISTINCT proj_id) > 2
-) ep ON e.emp_id = ep.emp_id",
-24,hard,V0,True,True,1,2309,21.6,True,68,0,"SELECT
-    d.dept_nm,
-    e.emp_nm,
-    e.sal_amt
-FROM hr.tbl_emp AS e
-JOIN hr.tbl_dept AS d
-  ON e.dept_id = d.dept_id
-WHERE e.sal_amt = (
-    SELECT MAX(e2.sal_amt)
-    FROM hr.tbl_emp AS e2
-    WHERE e2.dept_id = e.dept_id
+WHERE EXISTS (
+    SELECT 1
+    FROM hr.tbl_emp AS sub
+    WHERE sub.mgr_id = e.emp_id
 )",
-24,hard,V1,False,True,1,597,22.23,False,3,0,"SELECT
+19,medium,V1,True,True,1,630,22.1,True,3,0,"SELECT DISTINCT e.emp_nm
+FROM hr.tbl_emp AS e
+WHERE EXISTS (
+    SELECT 1
+    FROM hr.tbl_emp AS sub
+    WHERE sub.mgr_id = e.emp_id
+)",
+19,medium,V3,True,True,1,630,1.59,True,3,0,"SELECT DISTINCT e.emp_nm
+FROM hr.tbl_emp AS e
+WHERE EXISTS (
+    SELECT 1
+    FROM hr.tbl_emp AS sub
+    WHERE sub.mgr_id = e.emp_id
+)",
+19,medium,V4,True,True,1,1074,23.06,True,5,0,"SELECT DISTINCT m.emp_nm
+FROM hr.tbl_emp m
+WHERE EXISTS (
+    SELECT 1
+    FROM hr.tbl_emp e
+    WHERE e.mgr_id = m.emp_id
+)",
+20,medium,V0,True,True,1,2311,21.58,True,68,0,"SELECT
+    lt.leave_typ_cd,
+    SUM(lt.lv_days) AS total_days
+FROM hr.tbl_leave AS lt
+GROUP BY lt.leave_typ_cd
+ORDER BY lt.leave_typ_cd",
+20,medium,V1,True,True,1,620,22.11,True,3,0,"SELECT
+    leave_typ_cd,
+    SUM(lv_days) AS total_days
+FROM hr.tbl_leave
+GROUP BY leave_typ_cd
+ORDER BY leave_typ_cd",
+20,medium,V3,True,True,1,620,2.54,True,3,0,"SELECT
+    leave_typ_cd,
+    SUM(lv_days) AS total_days
+FROM hr.tbl_leave
+GROUP BY leave_typ_cd
+ORDER BY leave_typ_cd",
+20,medium,V4,True,True,1,972,23.17,True,4,0,"SELECT
+    l.leave_typ_cd,
+    SUM(l.lv_days) AS total_days
+FROM hr.tbl_leave AS l
+GROUP BY l.leave_typ_cd
+ORDER BY l.leave_typ_cd",
+21,medium,V0,True,True,1,2308,21.83,True,68,0,"SELECT
+    c.seg_cd,
+    AVG(o.ord_tot_amt) AS avg_order_total
+FROM sales.tbl_cust AS c
+JOIN sales.tbl_ord_hdr AS o
+    ON c.cust_id = o.cust_id
+GROUP BY c.seg_cd
+ORDER BY c.seg_cd",
+21,medium,V1,False,True,1,634,22.48,False,3,0,"SELECT
+    sales.tbl_ord_hdr.chan_cd AS segment_code,
+    AVG(sales.tbl_ord_hdr.ord_tot_amt) AS average_order_total
+FROM
+    sales.tbl_ord_hdr
+GROUP BY
+    sales.tbl_ord_hdr.chan_cd",
+21,medium,V3,False,True,1,634,1.61,False,3,0,"SELECT
+    sales.tbl_ord_hdr.chan_cd AS segment_code,
+    AVG(sales.tbl_ord_hdr.ord_tot_amt) AS average_order_total
+FROM
+    sales.tbl_ord_hdr
+GROUP BY
+    sales.tbl_ord_hdr.chan_cd",
+21,medium,V4,True,True,1,1305,24.14,True,6,0,"SELECT
+    c.seg_cd,
+    AVG(h.ord_tot_amt) AS avg_order_total
+FROM sales.tbl_cust AS c
+JOIN sales.tbl_ord_hdr AS h
+    ON h.cust_id = c.cust_id
+GROUP BY c.seg_cd
+ORDER BY c.seg_cd",
+22,medium,V0,True,True,1,2308,21.65,True,68,0,"SELECT e.emp_nm,
+       COUNT(DISTINCT ep.proj_id) AS project_count
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_emp_proj AS ep
+  ON e.emp_id = ep.emp_id
+GROUP BY e.emp_id, e.emp_nm
+HAVING COUNT(DISTINCT ep.proj_id) > 2
+ORDER BY e.emp_nm",
+22,medium,V1,True,True,1,628,22.41,True,3,0,"SELECT e.emp_nm,
+       COUNT(DISTINCT ep.proj_id) AS project_count
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_emp_proj AS ep
+  ON e.emp_id = ep.emp_id
+GROUP BY e.emp_nm
+HAVING COUNT(DISTINCT ep.proj_id) > 2",
+22,medium,V3,True,True,1,628,1.6,True,3,0,"SELECT e.emp_nm,
+       COUNT(DISTINCT ep.proj_id) AS project_count
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_emp_proj AS ep
+  ON e.emp_id = ep.emp_id
+GROUP BY e.emp_nm
+HAVING COUNT(DISTINCT ep.proj_id) > 2",
+22,medium,V4,True,True,1,945,23.37,True,4,0,"SELECT e.emp_nm,
+       COUNT(DISTINCT ep.proj_id) AS project_count
+FROM hr.tbl_emp e
+JOIN hr.tbl_emp_proj ep ON ep.emp_id = e.emp_id
+GROUP BY e.emp_id, e.emp_nm
+HAVING COUNT(DISTINCT ep.proj_id) > 2",
+23,hard,V0,True,True,1,2313,22.45,True,68,0,"WITH cust_totals AS (
+    SELECT
+        c.cntry_cd,
+        c.cust_nm,
+        SUM(p.pay_amt) AS total_paid
+    FROM sales.tbl_cust AS c
+    JOIN sales.tbl_ord_hdr AS o
+        ON c.cust_id = o.cust_id
+    JOIN sales.tbl_pay AS p
+        ON o.ord_id = p.ord_id
+    GROUP BY c.cntry_cd, c.cust_nm
+)
+SELECT
+    cntry_cd,
+    cust_nm,
+    total_paid
+FROM (
+    SELECT
+        ct.*,
+        ROW_NUMBER() OVER (PARTITION BY cntry_cd ORDER BY total_paid DESC) AS rn
+    FROM cust_totals AS ct
+) AS ranked
+WHERE rn <= 3
+ORDER BY cntry_cd, total_paid DESC",
+23,hard,V1,False,True,1,657,23.41,False,3,0,"SELECT
+    NULL::text AS country_code,
+    NULL::text AS customer_name,
+    NULL::numeric AS total
+WHERE FALSE",
+23,hard,V3,False,True,4,3099,67.25,False,3,0,"SELECT
+    NULL::text AS country_code,
+    NULL::text AS customer_name,
+    NULL::numeric AS total
+WHERE FALSE",
+23,hard,V4,True,True,1,1019,24.65,True,4,0,"WITH cust_totals AS (
+    SELECT c.cntry_cd,
+           c.cust_nm,
+           SUM(o.ord_tot_amt) AS total_paid
+    FROM sales.tbl_cust c
+    JOIN sales.tbl_ord_hdr o
+      ON o.cust_id = c.cust_id
+    WHERE o.ord_stat_cd = 'PAID'
+    GROUP BY c.cntry_cd, c.cust_nm
+)
+SELECT cntry_cd,
+       cust_nm,
+       total_paid
+FROM (
+    SELECT ct.*,
+           ROW_NUMBER() OVER (PARTITION BY cntry_cd ORDER BY total_paid DESC) AS rn
+    FROM cust_totals ct
+) ranked
+WHERE rn <= 3
+ORDER BY cntry_cd, rn",
+24,hard,V0,True,True,1,2309,21.94,True,68,0,"SELECT d.dept_nm,
+       e.emp_nm,
+       e.sal_amt
+FROM hr.tbl_emp e
+JOIN hr.tbl_dept d
+  ON e.dept_id = d.dept_id
+JOIN (
+    SELECT dept_id,
+           MAX(sal_amt) AS max_sal
+    FROM hr.tbl_emp
+    GROUP BY dept_id
+) ms
+  ON e.dept_id = ms.dept_id
+ AND e.sal_amt = ms.max_sal
+ORDER BY d.dept_nm",
+24,hard,V1,False,True,1,597,23.08,False,3,0,"SELECT
     e.dept_id AS department_name,
     e.emp_nm,
-    e.sal_amt
+    e.sal_amt AS salary
 FROM hr.tbl_emp e
-WHERE e.sal_amt = (
-    SELECT MAX(sal_amt)
+JOIN (
+    SELECT
+        dept_id,
+        MAX(sal_amt) AS max_sal
     FROM hr.tbl_emp
-    WHERE dept_id = e.dept_id
-)
-ORDER BY e.dept_id",
-24,hard,V3,False,True,1,597,1.05,False,3,0,"SELECT
+    GROUP BY dept_id
+) dm ON e.dept_id = dm.dept_id
+    AND e.sal_amt = dm.max_sal",
+24,hard,V3,False,True,1,597,1.62,False,3,0,"SELECT
     e.dept_id AS department_name,
     e.emp_nm,
-    e.sal_amt
+    e.sal_amt AS salary
 FROM hr.tbl_emp e
-WHERE e.sal_amt = (
-    SELECT MAX(sal_amt)
+JOIN (
+    SELECT
+        dept_id,
+        MAX(sal_amt) AS max_sal
     FROM hr.tbl_emp
-    WHERE dept_id = e.dept_id
-)
-ORDER BY e.dept_id",
-24,hard,V4,True,True,1,1066,22.64,True,5,0,"SELECT d.dept_nm,
+    GROUP BY dept_id
+) dm ON e.dept_id = dm.dept_id
+    AND e.sal_amt = dm.max_sal",
+24,hard,V4,True,True,1,1066,23.32,True,5,0,"SELECT d.dept_nm,
        e.emp_nm,
        e.sal_amt
 FROM hr.tbl_emp e
@@ -211,33 +597,256 @@ WHERE e.sal_amt = (
     FROM hr.tbl_emp e2
     WHERE e2.dept_id = e.dept_id
 )",
-28,hard,V0,True,True,1,2299,21.36,True,68,0,"SELECT p.prod_nm
+25,hard,V0,True,True,1,2317,21.7,True,68,0,"WITH customer_totals AS (
+    SELECT
+        c.cust_nm,
+        SUM(p.pay_amt) AS total_paid
+    FROM sales.tbl_cust AS c
+    JOIN sales.tbl_ord_hdr AS o
+        ON c.cust_id = o.cust_id
+    JOIN sales.tbl_pay AS p
+        ON o.ord_id = p.ord_id
+    GROUP BY c.cust_id, c.cust_nm
+)
+SELECT
+    cust_nm,
+    total_paid
+FROM customer_totals
+WHERE total_paid > (SELECT AVG(total_paid) FROM customer_totals)",
+25,hard,V1,False,True,1,661,24.1,False,3,0,"WITH cust_totals AS (
+    SELECT o.cust_id,
+           SUM(p.pay_amt) AS total_paid
+    FROM sales.tbl_pay p
+    JOIN sales.tbl_ord_hdr o ON p.ord_id = o.ord_id
+    WHERE o.ord_stat_cd = 'PAID'
+    GROUP BY o.cust_id
+),
+avg_total AS (
+    SELECT AVG(total_paid) AS avg_paid
+    FROM cust_totals
+)
+SELECT ct.cust_id AS customer_name,
+       ct.total_paid
+FROM cust_totals ct
+CROSS JOIN avg_total a
+WHERE ct.total_paid > a.avg_paid
+ORDER BY ct.total_paid DESC",
+25,hard,V3,False,True,1,661,1.63,False,3,0,"WITH cust_totals AS (
+    SELECT o.cust_id,
+           SUM(p.pay_amt) AS total_paid
+    FROM sales.tbl_pay p
+    JOIN sales.tbl_ord_hdr o ON p.ord_id = o.ord_id
+    WHERE o.ord_stat_cd = 'PAID'
+    GROUP BY o.cust_id
+),
+avg_total AS (
+    SELECT AVG(total_paid) AS avg_paid
+    FROM cust_totals
+)
+SELECT ct.cust_id AS customer_name,
+       ct.total_paid
+FROM cust_totals ct
+CROSS JOIN avg_total a
+WHERE ct.total_paid > a.avg_paid
+ORDER BY ct.total_paid DESC",
+25,hard,V4,True,True,1,1025,23.7,True,4,0,"SELECT c.cust_nm,
+       ct.total_paid_amt
+FROM (
+    SELECT h.cust_id,
+           SUM(h.ord_tot_amt) AS total_paid_amt
+    FROM sales.tbl_ord_hdr h
+    WHERE h.ord_stat_cd = 'PAID'
+    GROUP BY h.cust_id
+) ct
+JOIN sales.tbl_cust c
+  ON c.cust_id = ct.cust_id
+WHERE ct.total_paid_amt > (
+    SELECT AVG(per_cust_total)
+    FROM (
+        SELECT SUM(h2.ord_tot_amt) AS per_cust_total
+        FROM sales.tbl_ord_hdr h2
+        WHERE h2.ord_stat_cd = 'PAID'
+        GROUP BY h2.cust_id
+    ) sub
+)
+ORDER BY c.cust_nm",
+26,hard,V0,False,True,1,2320,22.28,True,68,0,"SELECT
+    date_trunc('month', p.pay_dt)::date AS month_start,
+    SUM(p.pay_amt) AS monthly_revenue,
+    SUM(SUM(p.pay_amt)) OVER (ORDER BY date_trunc('month', p.pay_dt)) AS running_total
+FROM sales.tbl_pay p
+JOIN sales.tbl_ord_hdr o ON p.ord_id = o.ord_id
+WHERE p.pay_dt >= DATE '2023-01-01'
+  AND p.pay_dt <  DATE '2024-01-01'
+GROUP BY date_trunc('month', p.pay_dt)
+ORDER BY month_start",
+26,hard,V1,True,True,1,664,22.87,True,3,0,"SELECT
+    date_trunc('month', ord_dt)::date AS month_start,
+    SUM(ord_tot_amt) AS monthly_revenue,
+    SUM(SUM(ord_tot_amt)) OVER (ORDER BY date_trunc('month', ord_dt)) AS running_total
+FROM sales.tbl_ord_hdr
+WHERE ord_stat_cd = 'PAID'
+  AND ord_dt >= DATE '2023-01-01'
+  AND ord_dt < DATE '2024-01-01'
+GROUP BY date_trunc('month', ord_dt)
+ORDER BY month_start",
+26,hard,V3,True,True,1,664,1.63,True,3,0,"SELECT
+    date_trunc('month', ord_dt)::date AS month_start,
+    SUM(ord_tot_amt) AS monthly_revenue,
+    SUM(SUM(ord_tot_amt)) OVER (ORDER BY date_trunc('month', ord_dt)) AS running_total
+FROM sales.tbl_ord_hdr
+WHERE ord_stat_cd = 'PAID'
+  AND ord_dt >= DATE '2023-01-01'
+  AND ord_dt < DATE '2024-01-01'
+GROUP BY date_trunc('month', ord_dt)
+ORDER BY month_start",
+26,hard,V4,True,True,1,1063,23.55,True,4,0,"SELECT
+    month_start,
+    monthly_rev,
+    SUM(monthly_rev) OVER (ORDER BY month_start) AS running_total
+FROM (
+    SELECT
+        DATE_TRUNC('month', ord_dt)::date AS month_start,
+        SUM(ord_tot_amt) AS monthly_rev
+    FROM sales.tbl_ord_hdr
+    WHERE ord_stat_cd = 'PAID'
+      AND ord_dt >= DATE '2023-01-01'
+      AND ord_dt < DATE '2024-01-01'
+    GROUP BY month_start
+) AS monthly
+ORDER BY month_start",
+27,hard,V0,True,True,1,2314,22.22,True,68,0,"SELECT emp_nm,
+       dept_nm,
+       sal_amt
+FROM (
+    SELECT e.emp_nm,
+           d.dept_nm,
+           e.sal_amt,
+           AVG(e.sal_amt) OVER (PARTITION BY e.dept_id) AS dept_avg
+    FROM hr.tbl_emp AS e
+    JOIN hr.tbl_dept AS d
+      ON e.dept_id = d.dept_id
+) AS sub
+WHERE sal_amt > dept_avg",
+27,hard,V1,False,True,1,585,22.85,False,3,0,"SELECT e.emp_nm AS employee_name,
+       e.dept_id AS department_name,
+       e.sal_amt AS salary
+FROM hr.tbl_emp e
+JOIN (
+    SELECT dept_id, AVG(sal_amt) AS avg_sal
+    FROM hr.tbl_emp
+    GROUP BY dept_id
+) d ON e.dept_id = d.dept_id
+WHERE e.sal_amt > d.avg_sal",
+27,hard,V3,False,True,1,585,1.62,False,3,0,"SELECT e.emp_nm AS employee_name,
+       e.dept_id AS department_name,
+       e.sal_amt AS salary
+FROM hr.tbl_emp e
+JOIN (
+    SELECT dept_id, AVG(sal_amt) AS avg_sal
+    FROM hr.tbl_emp
+    GROUP BY dept_id
+) d ON e.dept_id = d.dept_id
+WHERE e.sal_amt > d.avg_sal",
+27,hard,V4,True,True,1,903,24.17,True,4,0,"SELECT
+    e.emp_nm,
+    d.dept_nm,
+    e.sal_amt
+FROM hr.tbl_emp e
+JOIN hr.tbl_dept d
+    ON e.dept_id = d.dept_id
+WHERE e.sal_amt > (
+    SELECT AVG(e2.sal_amt)
+    FROM hr.tbl_emp e2
+    WHERE e2.dept_id = e.dept_id
+)",
+28,hard,V0,True,True,1,2299,22.66,True,68,0,"SELECT p.prod_nm
 FROM sales.tbl_prod AS p
 WHERE NOT EXISTS (
     SELECT 1
     FROM sales.tbl_ord_line AS ol
     WHERE ol.prod_id = p.prod_id
 )",
-28,hard,V1,False,False,1,610,21.89,False,3,0,"SELECT p.prod_name
+28,hard,V1,False,False,1,610,23.13,False,3,0,"SELECT p.prod_name
 FROM sales.tbl_prod AS p
 LEFT JOIN sales.tbl_ord_line AS ol
   ON p.prod_id = ol.prod_id
-WHERE ol.ord_id IS NULL",column p.prod_name does not exist LINE 1: SELECT p.prod_name ^
-28,hard,V3,False,False,4,2674,65.17,False,3,0,"SELECT p.prod_desc AS product_name
+WHERE ol.prod_id IS NULL",column p.prod_name does not exist LINE 1: SELECT p.prod_name ^
+28,hard,V3,False,False,4,2666,64.87,False,3,0,"SELECT p.prod_desc AS product_name
 FROM sales.tbl_prod AS p
 WHERE NOT EXISTS (
     SELECT 1
     FROM sales.tbl_ord_line AS ol
     WHERE ol.prod_id = p.prod_id
 )",Column problem: Unknown column: prod_desc
-28,hard,V4,True,True,1,1265,22.77,True,6,0,"SELECT p.prod_nm
+28,hard,V4,True,True,1,1265,23.93,True,6,0,"SELECT p.prod_nm
 FROM sales.tbl_prod p
 WHERE NOT EXISTS (
     SELECT 1
     FROM sales.tbl_ord_line l
     WHERE l.prod_id = p.prod_id
 )",
-31,hard,V0,True,True,1,2326,21.79,True,68,0,"SELECT d.dept_nm,
+29,hard,V0,True,True,1,2300,21.55,True,68,0,"SELECT c.cust_nm
+FROM sales.tbl_cust AS c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM sales.tbl_ord_hdr AS o
+    WHERE o.cust_id = c.cust_id
+)",
+29,hard,V1,False,False,1,622,22.36,False,3,0,"SELECT c.cust_name
+FROM sales.tbl_cust AS c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM sales.tbl_ord_hdr AS o
+    WHERE o.cust_id = c.cust_id
+)",column c.cust_name does not exist LINE 1: SELECT c.cust_name ^
+29,hard,V3,True,True,2,1321,23.3,False,3,0,"SELECT c.cust_nm
+FROM sales.tbl_cust AS c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM sales.tbl_ord_hdr AS o
+    WHERE o.cust_id = c.cust_id
+)",
+29,hard,V4,True,True,1,1308,23.03,True,6,0,"SELECT c.cust_nm
+FROM sales.tbl_cust c
+LEFT JOIN sales.tbl_ord_hdr h
+  ON h.cust_id = c.cust_id
+WHERE h.ord_id IS NULL",
+30,hard,V0,False,True,1,2322,21.93,True,68,0,"SELECT
+    s.sup_nm,
+    SUM(l.qty * l.unit_cost) AS total_value
+FROM inv.tbl_po_hdr AS h
+JOIN inv.tbl_po_line AS l
+    ON h.po_id = l.po_id
+JOIN inv.tbl_sup AS s
+    ON h.sup_id = s.sup_id
+WHERE h.po_stat_cd = 'RECEIVED'
+GROUP BY s.sup_nm
+ORDER BY s.sup_nm",
+30,hard,V1,False,False,1,630,24.39,False,3,0,"SELECT s.sup_nm,
+       SUM(l.qty * l.unit_cost) AS total_value
+FROM inv.tbl_po_line AS l
+JOIN inv.tbl_sup AS s
+  ON s.sup_id = l.sup_id
+GROUP BY s.sup_nm",column l.sup_id does not exist LINE 5:   ON s.sup_id = l.sup_id ^
+30,hard,V3,True,True,2,1339,23.74,False,3,0,"SELECT s.sup_nm,
+       SUM(l.qty * l.unit_cost) AS total_value
+FROM inv.tbl_po_line AS l
+JOIN inv.tbl_po_hdr AS h
+  ON h.po_id = l.po_id
+JOIN inv.tbl_sup AS s
+  ON s.sup_id = h.sup_id
+WHERE h.po_stat_cd = 'RCVD'
+GROUP BY s.sup_nm",
+30,hard,V4,True,True,1,1301,23.31,True,6,0,"SELECT s.sup_nm,
+       SUM(l.qty * l.unit_cost) AS total_value
+FROM inv.tbl_po_hdr h
+JOIN inv.tbl_po_line l ON l.po_id = h.po_id
+JOIN inv.tbl_sup s ON s.sup_id = h.sup_id
+WHERE h.po_stat_cd = 'RCVD'
+GROUP BY s.sup_nm
+ORDER BY s.sup_nm",
+31,hard,V0,True,True,1,2326,22.87,True,68,0,"SELECT d.dept_nm,
        SUM(g.amt_val) AS total_expense,
        RANK() OVER (ORDER BY SUM(g.amt_val) DESC) AS dept_rank
 FROM fin.tbl_gl_txn AS g
@@ -249,23 +858,23 @@ WHERE a.acct_typ_cd = 'EXP'
   AND EXTRACT(YEAR FROM g.txn_dt) = 2024
 GROUP BY d.dept_nm
 ORDER BY total_expense DESC",
-31,hard,V1,False,True,1,615,23.14,False,3,0,"SELECT
-    b.dept_id AS dept_name,
-    SUM(b.budg_amt) AS total,
+31,hard,V1,False,True,1,615,22.92,False,3,0,"SELECT
+    b.dept_id AS department_name,
+    SUM(b.budg_amt) AS total_expense,
     RANK() OVER (ORDER BY SUM(b.budg_amt) DESC) AS rank
 FROM fin.tbl_budg AS b
 WHERE b.fy_yr = 2024
 GROUP BY b.dept_id
-ORDER BY total DESC",
-31,hard,V3,False,True,1,615,1.06,False,3,0,"SELECT
-    b.dept_id AS dept_name,
-    SUM(b.budg_amt) AS total,
+ORDER BY total_expense DESC",
+31,hard,V3,False,True,1,615,1.59,False,3,0,"SELECT
+    b.dept_id AS department_name,
+    SUM(b.budg_amt) AS total_expense,
     RANK() OVER (ORDER BY SUM(b.budg_amt) DESC) AS rank
 FROM fin.tbl_budg AS b
 WHERE b.fy_yr = 2024
 GROUP BY b.dept_id
-ORDER BY total DESC",
-31,hard,V4,False,True,1,1118,23.14,False,5,0,"SELECT
+ORDER BY total_expense DESC",
+31,hard,V4,False,True,1,1118,23.88,False,5,0,"SELECT
     d.dept_nm,
     SUM(b.budg_amt) AS total,
     RANK() OVER (ORDER BY SUM(b.budg_amt) DESC) AS rnk
@@ -274,7 +883,7 @@ JOIN hr.tbl_dept d ON d.dept_id = b.dept_id
 WHERE b.fy_yr = 2024
 GROUP BY d.dept_id, d.dept_nm
 ORDER BY total DESC",
-32,hard,V0,True,True,1,2333,0.57,True,68,0,"SELECT d.dept_nm,
+32,hard,V0,True,True,1,2333,0.86,True,68,0,"SELECT d.dept_nm,
        b.budg_amt AS budget,
        COALESCE(s.spent, 0) AS spent,
        b.budg_amt - COALESCE(s.spent, 0) AS diff
@@ -296,8 +905,8 @@ LEFT JOIN (
 WHERE b.budg_amt IS NOT NULL
    OR s.spent IS NOT NULL
 ORDER BY d.dept_nm",
-32,hard,V1,False,True,1,606,22.63,False,3,0,"SELECT
-    b.dept_id AS department_name,
+32,hard,V1,False,True,1,606,23.62,False,3,0,"SELECT
+    b.dept_id AS department_id,
     b.budg_amt AS budget,
     COALESCE(s.spent, 0) AS spent,
     b.budg_amt - COALESCE(s.spent, 0) AS difference
@@ -310,10 +919,11 @@ LEFT JOIN (
     WHERE EXTRACT(YEAR FROM txn_dt) = 2024
     GROUP BY dept_id
 ) AS s
-ON b.dept_id = s.dept_id
-WHERE b.fy_yr = 2024",
-32,hard,V3,False,True,1,606,1.07,False,3,0,"SELECT
-    b.dept_id AS department_name,
+    ON b.dept_id = s.dept_id
+WHERE b.fy_yr = 2024
+ORDER BY b.dept_id",
+32,hard,V3,False,True,1,606,2.53,False,3,0,"SELECT
+    b.dept_id AS department_id,
     b.budg_amt AS budget,
     COALESCE(s.spent, 0) AS spent,
     b.budg_amt - COALESCE(s.spent, 0) AS difference
@@ -326,16 +936,16 @@ LEFT JOIN (
     WHERE EXTRACT(YEAR FROM txn_dt) = 2024
     GROUP BY dept_id
 ) AS s
-ON b.dept_id = s.dept_id
-WHERE b.fy_yr = 2024",
-32,hard,V4,True,True,1,1251,24.11,True,6,0,"SELECT
-    d.dept_nm,
-    COALESCE(b.budget, 0) AS budget,
-    COALESCE(e.spent, 0) AS spent,
-    COALESCE(b.budget, 0) - COALESCE(e.spent, 0) AS difference
+    ON b.dept_id = s.dept_id
+WHERE b.fy_yr = 2024
+ORDER BY b.dept_id",
+32,hard,V4,True,True,1,1251,25.8,True,6,0,"SELECT d.dept_nm,
+       b.budg_amt AS budget,
+       COALESCE(e.spent, 0) AS spent,
+       b.budg_amt - COALESCE(e.spent, 0) AS difference
 FROM hr.tbl_dept d
 LEFT JOIN (
-    SELECT dept_id, SUM(budg_amt) AS budget
+    SELECT dept_id, SUM(budg_amt) AS budg_amt
     FROM fin.tbl_budg
     WHERE fy_yr = 2024
     GROUP BY dept_id
@@ -349,3 +959,169 @@ LEFT JOIN (
     GROUP BY g.dept_id
 ) e ON e.dept_id = d.dept_id
 ORDER BY d.dept_nm",
+33,hard,V0,True,True,1,2316,21.54,True,68,0,"SELECT
+    p.prod_nm,
+    w.wh_nm,
+    s.qty_oh,
+    s.reord_lvl
+FROM inv.tbl_stk AS s
+JOIN sales.tbl_prod AS p
+    ON s.prod_id = p.prod_id
+JOIN inv.tbl_wh AS w
+    ON s.wh_id = w.wh_id
+WHERE s.qty_oh < s.reord_lvl",
+33,hard,V1,False,True,1,604,23.11,False,3,0,"SELECT 
+    stk.prod_id AS product_name,
+    wh.wh_nm AS warehouse_name,
+    stk.qty_oh,
+    stk.reord_lvl
+FROM inv.tbl_stk AS stk
+JOIN inv.tbl_wh AS wh
+  ON stk.wh_id = wh.wh_id
+WHERE stk.qty_oh < stk.reord_lvl",
+33,hard,V3,False,True,1,604,1.61,False,3,0,"SELECT 
+    stk.prod_id AS product_name,
+    wh.wh_nm AS warehouse_name,
+    stk.qty_oh,
+    stk.reord_lvl
+FROM inv.tbl_stk AS stk
+JOIN inv.tbl_wh AS wh
+  ON stk.wh_id = wh.wh_id
+WHERE stk.qty_oh < stk.reord_lvl",
+33,hard,V4,True,True,1,1168,23.4,True,5,0,"SELECT p.prod_nm,
+       w.wh_nm,
+       s.qty_oh,
+       s.reord_lvl
+FROM inv.tbl_stk AS s
+JOIN sales.tbl_prod AS p ON p.prod_id = s.prod_id
+JOIN inv.tbl_wh AS w ON w.wh_id = s.wh_id
+WHERE s.qty_oh < s.reord_lvl",
+34,hard,V0,True,True,1,2316,21.64,True,68,0,"SELECT e.emp_nm,
+       h.sal_amt
+FROM hr.tbl_emp AS e
+JOIN hr.tbl_sal_hist AS h
+  ON e.emp_id = h.emp_id
+JOIN (
+    SELECT emp_id,
+           MAX(eff_dt) AS max_eff_dt
+    FROM hr.tbl_sal_hist
+    GROUP BY emp_id
+) AS latest
+  ON h.emp_id = latest.emp_id
+ AND h.eff_dt = latest.max_eff_dt",
+34,hard,V1,True,True,1,625,22.39,True,3,0,"SELECT e.emp_nm,
+       h.sal_amt
+FROM   hr.tbl_emp AS e
+JOIN   (
+        SELECT DISTINCT ON (emp_id) emp_id,
+               sal_amt
+        FROM   hr.tbl_sal_hist
+        ORDER BY emp_id, eff_dt DESC
+       ) AS h
+       ON e.emp_id = h.emp_id",
+34,hard,V3,True,True,1,625,1.63,True,3,0,"SELECT e.emp_nm,
+       h.sal_amt
+FROM   hr.tbl_emp AS e
+JOIN   (
+        SELECT DISTINCT ON (emp_id) emp_id,
+               sal_amt
+        FROM   hr.tbl_sal_hist
+        ORDER BY emp_id, eff_dt DESC
+       ) AS h
+       ON e.emp_id = h.emp_id",
+34,hard,V4,True,True,1,943,23.27,True,4,0,"SELECT e.emp_nm,
+       h.sal_amt
+FROM   hr.tbl_emp e
+JOIN   (
+         SELECT emp_id,
+                sal_amt
+         FROM   (
+                 SELECT emp_id,
+                        sal_amt,
+                        ROW_NUMBER() OVER (PARTITION BY emp_id ORDER BY eff_dt DESC) AS rn
+                 FROM   hr.tbl_sal_hist
+                ) sub
+         WHERE  rn = 1
+       ) h
+       ON h.emp_id = e.emp_id",
+35,hard,V0,True,True,1,2310,21.85,True,68,0,"SELECT c.cust_nm,
+       SUM(r.ret_qty) AS total_qty_returned
+FROM sales.tbl_ret r
+JOIN sales.tbl_ord_hdr o ON r.ord_id = o.ord_id
+JOIN sales.tbl_cust c ON o.cust_id = c.cust_id
+GROUP BY c.cust_nm
+HAVING SUM(r.ret_qty) > 2",
+35,hard,V1,False,False,1,663,23.04,False,3,0,"SELECT c.cust_name,
+       SUM(r.ret_qty) AS total_quantity_returned
+FROM   sales.tbl_ret r
+JOIN   sales.tbl_ord_hdr o ON r.ord_id = o.ord_id
+JOIN   sales.tbl_cust c   ON o.cust_id = c.cust_id
+GROUP BY c.cust_name
+HAVING SUM(r.ret_qty) > 2
+ORDER BY c.cust_name","column c.cust_name does not exist LINE 1: SELECT c.cust_name, ^"
+35,hard,V3,False,True,2,1432,27.63,False,3,0,"SELECT o.cust_id AS customer_id,
+       SUM(r.ret_qty) AS total_quantity_returned
+FROM   sales.tbl_ret r
+JOIN   sales.tbl_ord_hdr o ON r.ord_id = o.ord_id
+GROUP  BY o.cust_id
+HAVING SUM(r.ret_qty) > 2
+ORDER  BY o.cust_id",
+35,hard,V4,True,True,1,1362,23.64,True,6,0,"SELECT c.cust_nm,
+       SUM(r.ret_qty) AS total_qty_returned
+FROM   sales.tbl_ret r
+JOIN   sales.tbl_ord_hdr h ON r.ord_id = h.ord_id
+JOIN   sales.tbl_cust c   ON h.cust_id = c.cust_id
+GROUP BY c.cust_id, c.cust_nm
+HAVING SUM(r.ret_qty) > 2",
+36,hard,V0,True,True,1,2320,22.25,True,68,0,"WITH paid_orders AS (
+    SELECT p.ord_id,
+           SUM(p.pay_amt) AS paid_amt
+    FROM sales.tbl_pay p
+    GROUP BY p.ord_id
+),
+cust_paid AS (
+    SELECT c.cntry_cd,
+           po.paid_amt
+    FROM paid_orders po
+    JOIN sales.tbl_ord_hdr o
+      ON o.ord_id = po.ord_id
+    JOIN sales.tbl_cust c
+      ON c.cust_id = o.cust_id
+)
+SELECT cp.cntry_cd,
+       ROUND( (SUM(cp.paid_amt)::numeric /
+               (SELECT SUM(paid_amt) FROM cust_paid) ) * 100, 2) AS percentage
+FROM cust_paid cp
+GROUP BY cp.cntry_cd
+ORDER BY cp.cntry_cd",
+36,hard,V1,False,True,1,621,24.34,False,3,0,"SELECT
+    inv.cust_id AS country_code,
+    ROUND(100.0 * SUM(inv.inv_amt) / (
+        SELECT SUM(inv_amt)
+        FROM fin.tbl_inv_hdr
+        WHERE paid_flg
+    ), 2) AS percentage
+FROM fin.tbl_inv_hdr AS inv
+WHERE inv.paid_flg
+GROUP BY inv.cust_id
+ORDER BY country_code",
+36,hard,V3,False,True,1,621,2.51,False,3,0,"SELECT
+    inv.cust_id AS country_code,
+    ROUND(100.0 * SUM(inv.inv_amt) / (
+        SELECT SUM(inv_amt)
+        FROM fin.tbl_inv_hdr
+        WHERE paid_flg
+    ), 2) AS percentage
+FROM fin.tbl_inv_hdr AS inv
+WHERE inv.paid_flg
+GROUP BY inv.cust_id
+ORDER BY country_code",
+36,hard,V4,True,True,1,1329,23.28,True,6,0,"SELECT
+    c.cntry_cd,
+    ROUND(100.0 * SUM(h.ord_tot_amt) / SUM(SUM(h.ord_tot_amt)) OVER (), 2) AS percentage
+FROM sales.tbl_ord_hdr h
+JOIN sales.tbl_cust c
+    ON h.cust_id = c.cust_id
+WHERE h.ord_stat_cd = 'PAID'
+GROUP BY c.cntry_cd
+ORDER BY c.cntry_cd",
