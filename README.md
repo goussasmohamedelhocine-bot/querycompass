@@ -289,7 +289,9 @@ Despite its promising results, QueryCompass has several limitations:
 - Investigate performance on real-world enterprise databases.
 
 ---
+### Notebook link for updated question set (36 questions) :
 
+https://colab.research.google.com/drive/1m5etePcr2eAHYtC7OKpNtFiQ3vi_lj6a?usp=sharing
 ## 🔑 Environment Variables & Secrets
 
 API keys, database credentials, and passwords must never be committed to the repository.
