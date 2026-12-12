@@ -1,6 +1,8 @@
 # QueryCompass 🔎
 ### Natural Language to SQL for Undocumented Databases
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/goussasmohamedelhocine-bot/querycompass/blob/main/notebooks/B_Online_Pipeline_and_Evaluation.ipynb)
+
 **QueryCompass** bridges the gap between human questions and complex enterprise databases. It allows users to query databases using plain English, without needing to understand SQL or navigate unfamiliar database schemas.
 
 Powered by Large Language Models (LLMs), semantic schema retrieval, and SQL validation, QueryCompass transforms natural-language questions into executable PostgreSQL queries, retrieves the results through a read-only connection, and presents them through a simple web interface.
@@ -153,31 +155,26 @@ https://colab.research.google.com/drive/1m5etePcr2eAHYtC7OKpNtFiQ3vi_lj6a?usp=sh
 ## 📁 Repository Structure
 
 ```text
-QueryCompass/
-│
+querycompass/
 ├── notebooks/
 │   ├── A_Offline_Build_Index.ipynb
 │   └── B_Online_Pipeline_and_Evaluation.ipynb
-│
 ├── webapp/
 │   ├── app.py
 │   ├── text2sql_engine.py
-│   ├── static/
-│   │   └── index.html
+│   ├── static/index.html
 │   ├── requirements.txt
-│   └── .env.example
-│
+│   ├── .env.example
+│   ├── Dockerfile
+│   └── docker-compose.yml
 ├── results/
 │   ├── results.csv
 │   ├── summary.csv
 │   ├── final_config.json
-│   ├── offline_report.json
 │   └── figures/
-│
 ├── docs/
-│   ├── design documentation
-│   └── screenshots
-│
+│   ├── screenshots/
+│   └── text2sql_engine.py
 └── README.md
 ```
 
@@ -208,7 +205,7 @@ Configure the following Colab Secrets:
 
 - `DB_URL`
 - `RO_PASSWORD`
-- Your LLM API key
+- `GOOGLE_API_KEY` (Gemini, used for the table descriptions)
 
 Run the notebook to:
 
@@ -222,14 +219,15 @@ Run the notebook to:
 
 Open `B_Online_Pipeline_and_Evaluation.ipynb` in Google Colab.
 
-Execute the notebook to evaluate the different pipeline configurations and generate the experimental results. The last step writes `final_config.json`, which contains the best variant.
+Add `GROQ_API_KEY` to your Colab Secrets, then execute the notebook to evaluate the different pipeline configurations and generate the experimental results. The last step writes `final_config.json`, which contains the best variant.
 
 ### Step 4 — Launch the Web Application
 
 Clone the repository and navigate to the web application directory:
 
 ```bash
-cd webapp
+git clone https://github.com/goussasmohamedelhocine-bot/querycompass.git
+cd querycompass/webapp
 ```
 
 Create and activate a virtual environment:
@@ -266,7 +264,7 @@ On Linux/macOS, use:
 cp .env.example .env
 ```
 
-Edit `.env` and provide the required database credentials and API key. Set `VARIANT=V4` and `K=3`, as in `results/final_config.json`.
+Edit `.env` and provide the required database credentials and API key. Set `LLM_MODEL=groq:openai/gpt-oss-120b`, `VARIANT=V4` and `K=3`, as in `results/final_config.json`.
 
 ### Step 5 — Start QueryCompass
 
